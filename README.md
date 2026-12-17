@@ -24,6 +24,8 @@ To remove, delete the two routines and uninstall **Mobile data switch** through 
 
 [Build APK](https://github.com/Nonmant/MobileDataSwitch/actions/workflows/build-apk.yml) builds and verifies the app on pushes and pull requests to `main`, published releases, and manual runs. The `MobileDataSwitch-unsigned` artifact requires signing before installation. For a ready-to-install APK, use the [signed release](https://github.com/Nonmant/MobileDataSwitch/releases/download/v2.0/MobileDataSwitch-2.0.apk).
 
+For a signed build, select **Run workflow** on `main` and download **MobileDataSwitch-release** under **Artifacts** in the completed run. GitHub requires sign-in for these ZIP downloads. Only manual runs on `main` can use the signing key in the restricted `release` environment. The signing job verifies the certificate before uploading the APK.
+
 ## Build and sign locally
 
 Install Bash, zip, JDK 17, Android SDK Platform 34 and Build Tools 34.0.0. Set `JAVA_HOME` to the JDK directory and `ANDROID_HOME` to the SDK directory. Run `./build.sh` to create `out/MobileDataSwitch-unsigned.apk`.
