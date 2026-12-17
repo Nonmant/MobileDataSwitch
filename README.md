@@ -1,6 +1,10 @@
 # Mobile data switch 2.0
 
-Turn mobile data on or off from Quick Settings without a confirmation dialog. The tile sends a silent notification to Samsung Modes and Routines, which changes the mobile data setting. The two routines must be configured once on each phone.
+**[Download the signed APK](https://github.com/Nonmant/MobileDataSwitch/releases/download/v2.0/MobileDataSwitch-2.0.apk)** · [Release notes and checksum](https://github.com/Nonmant/MobileDataSwitch/releases/tag/v2.0) · [Build APK](https://github.com/Nonmant/MobileDataSwitch/actions/workflows/build-apk.yml)
+
+One APK works across CPU architectures. You'll need to set up two Samsung routines once.
+
+Turn mobile data on or off from Quick Settings without a confirmation dialog. The tile sends a silent notification to Samsung Modes and Routines, which changes the mobile data setting.
 
 Tested on Galaxy S23 with One UI 8 and Modes and Routines 4.9.04.13, including after a reboot. The APK requires Android 12 or later and a Samsung phone with the **Notification received** condition and **Mobile data** action. The automatic Add button is available on Android 13 and later. The phone must allow APK installation.
 
@@ -16,7 +20,11 @@ Tap the new arrows to change mobile data. The icon reflects whether data is enab
 
 To remove, delete the two routines and uninstall **Mobile data switch** through Settings → Apps. Revoke Samsung's notification access if you enabled it solely for these routines. No USB helper is required.
 
-## Build and sign
+## GitHub Actions
+
+[Build APK](https://github.com/Nonmant/MobileDataSwitch/actions/workflows/build-apk.yml) builds and verifies the app on pushes and pull requests to `main`, published releases, and manual runs. The `MobileDataSwitch-unsigned` artifact requires signing before installation. For a ready-to-install APK, use the [signed release](https://github.com/Nonmant/MobileDataSwitch/releases/download/v2.0/MobileDataSwitch-2.0.apk).
+
+## Build and sign locally
 
 Install Bash, zip, JDK 17, Android SDK Platform 34 and Build Tools 34.0.0. Set `JAVA_HOME` to the JDK directory and `ANDROID_HOME` to the SDK directory. Run `./build.sh` to create `out/MobileDataSwitch-unsigned.apk`.
 
